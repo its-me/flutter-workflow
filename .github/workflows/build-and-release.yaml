@@ -28,6 +28,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+      # The runner's default JDK (25) is too new for the project's Gradle 8.14;
+      # the app targets Java 17, so build with it.
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '17'
       - uses: subosito/flutter-action@v2
         with:
           channel: stable
@@ -105,6 +111,9 @@ jobs:
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v7
+      # windows-latest no longer ships unzip, which flutter-action's setup.sh needs
+      # (https://github.com/subosito/flutter-action/issues/408)
+      - run: choco install unzip -y --no-progress
       - uses: subosito/flutter-action@v2
         with:
           channel: stable

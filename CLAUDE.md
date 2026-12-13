@@ -41,7 +41,10 @@ setup
 
 **`setup` job** — computes `tag_name` (`$GITHUB_REF_NAME-$GITHUB_SHA::7`) and `release_name` (`App-$TAG_NAME`), exposed as job outputs consumed by all downstream jobs.
 
-**Build jobs** — each checks out the repo, installs Flutter stable via `subosito/flutter-action@v2`, builds for its platform, and uploads a zipped artifact via `actions/upload-artifact@v4`:
+**Build jobs** — each checks out the repo, installs Flutter stable via `subosito/flutter-action@v2`, builds for its platform, and uploads a zipped artifact via `actions/upload-artifact@v7`. Platform-specific prerequisites:
+
+- `android` installs Temurin JDK 17 via `actions/setup-java` first — the runner's default JDK 25 is incompatible with the project's Gradle 8.14 (Java 25 needs Gradle ≥ 9.1).
+- `windows` runs `choco install unzip` first — `windows-latest` no longer ships `unzip`, which `flutter-action`'s `setup.sh` requires ([subosito/flutter-action#408](https://github.com/subosito/flutter-action/issues/408)).
 
 | Job | Runner | Build command | Artifact path |
 |-----|--------|--------------|---------------|
