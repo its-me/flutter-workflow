@@ -43,8 +43,9 @@ setup
 
 **Build jobs** — each checks out the repo, installs Flutter stable via `subosito/flutter-action@v2`, builds for its platform, and uploads a zipped artifact via `actions/upload-artifact@v7`. Platform-specific prerequisites:
 
-- `android` installs Temurin JDK 17 via `actions/setup-java` first — the runner's default JDK 25 is incompatible with the project's Gradle 8.14 (Java 25 needs Gradle ≥ 9.1).
 - `windows` runs `choco install unzip` first — `windows-latest` no longer ships `unzip`, which `flutter-action`'s `setup.sh` requires ([subosito/flutter-action#408](https://github.com/subosito/flutter-action/issues/408)).
+
+The Android toolchain (Gradle 9.5.0, AGP 9.3.1, Kotlin Gradle plugin 2.4.20, `android.newDsl=false` / `android.builtInKotlin=false`) matches the template of Flutter 3.50.3. Flutter 3.50 refuses to build with Gradle < 9.3.1, so when `channel: stable` moves to a new Flutter release, compare `android/` against a fresh `flutter create` project of that version.
 
 | Job | Runner | Build command | Artifact path |
 |-----|--------|--------------|---------------|
