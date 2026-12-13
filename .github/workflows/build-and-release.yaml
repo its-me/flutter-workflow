@@ -141,6 +141,7 @@ jobs:
         with:
           tag_name: ${{ needs.setup.outputs.tag_name }}
           name: ${{ needs.setup.outputs.release_name }}
+          make_latest: true
           files: app-debug.apk
 
   publish-ios:
@@ -156,6 +157,7 @@ jobs:
         with:
           tag_name: ${{ needs.setup.outputs.tag_name }}
           name: ${{ needs.setup.outputs.release_name }}
+          make_latest: true
           files: ios.zip
 
   publish-web:
@@ -171,6 +173,7 @@ jobs:
         with:
           tag_name: ${{ needs.setup.outputs.tag_name }}
           name: ${{ needs.setup.outputs.release_name }}
+          make_latest: true
           files: web.zip
 
   publish-linux:
@@ -186,6 +189,7 @@ jobs:
         with:
           tag_name: ${{ needs.setup.outputs.tag_name }}
           name: ${{ needs.setup.outputs.release_name }}
+          make_latest: true
           files: linux.zip
 
   publish-macos:
@@ -201,6 +205,7 @@ jobs:
         with:
           tag_name: ${{ needs.setup.outputs.tag_name }}
           name: ${{ needs.setup.outputs.release_name }}
+          make_latest: true
           files: macos.zip
 
   publish-windows:
@@ -216,4 +221,5 @@ jobs:
         with:
           tag_name: ${{ needs.setup.outputs.tag_name }}
           name: ${{ needs.setup.outputs.release_name }}
+          make_latest: true
           files: windows.zip

@@ -58,4 +58,4 @@ The Android toolchain (Gradle 9.5.0, AGP 9.3.1, Kotlin Gradle plugin 2.4.20, `an
 
 **`finalize` job** — runs after all 6 builds complete; echoes `tag_name` and `release_name`.
 
-**Publish jobs** — run in parallel after `finalize`; each downloads its artifact and creates/updates the GitHub Release named `App-$TAG_NAME` using `softprops/action-gh-release@v2`. Require `permissions: contents: write`.
+**Publish jobs** — run in parallel after `finalize`; each downloads its artifact and creates/updates the GitHub Release named `App-$TAG_NAME` using `softprops/action-gh-release@v3` with `make_latest: true`. Require `permissions: contents: write`. `make_latest` is needed because tags are `main-<short sha>`: without it GitHub picks the "Latest" release by comparing tag names, so a newer build can lose to an older one whose SHA sorts higher.
